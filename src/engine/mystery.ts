@@ -646,12 +646,18 @@ export function checkCase(mystery: Mystery): CaseCheck {
   return { ok: reasons.length === 0, reasons };
 }
 
-export function makeCase(seed: number, themeId: ThemeId, maxTries = 120): Mystery {
+export function makeCase(seed: number, themeId: ThemeId, maxTries = 160): Mystery {
+  // 시드마다 진범이 골고루 나오도록, 가능하면 seed % 5에 해당하는 진범의 사건을 고른다.
+  const preferred = IDS[seed % IDS.length];
+  let firstOk: Mystery | null = null;
   for (let attempt = 0; attempt < maxTries; attempt += 1) {
     const candidate = buildWorld(hashSeed(seed, themeId, attempt), themeId);
     candidate.seed = seed;
-    if (checkCase(candidate).ok) return candidate;
+    if (!checkCase(candidate).ok) continue;
+    if (!firstOk) firstOk = candidate;
+    if (candidate.culprit === preferred) return candidate;
   }
+  if (firstOk) return firstOk;
   // 이론상 도달하지 않는다. 안전용으로 마지막 후보를 돌려준다.
   const fallback = buildWorld(hashSeed(seed, themeId, 0), themeId);
   fallback.seed = seed;

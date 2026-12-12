@@ -1,0 +1,185 @@
+[
+ {
+  "seed": 1,
+  "theme": "train",
+  "scene": "vista",
+  "method": "key",
+  "culprit": "bruno",
+  "rooms": [
+   {
+    "place": "engine",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "dining",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "sleeper",
+    "isScene": false,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "note",
+      "game": "dial",
+      "digits": [
+       6,
+       2,
+       4
+      ],
+      "riddle": [
+       "침대칸의 압력계 바늘은 6를 가리키고 있다.",
+       "침대칸의 밸브에는 2개 표시가 새겨져 있다.",
+       "침대칸의 램프에는 4개 표시가 새겨져 있다."
+      ]
+     }
+    ]
+   },
+   {
+    "place": "vista",
+    "isScene": true,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "trace",
+      "game": "sequence"
+     },
+     {
+      "i": 1,
+      "kind": "method",
+      "game": "trace"
+     }
+    ]
+   },
+   {
+    "place": "cargo",
+    "isScene": false,
+    "locked": []
+   }
+  ]
+ },
+ {
+  "seed": 7,
+  "theme": "train",
+  "scene": "vista",
+  "method": "smoke",
+  "culprit": "ruby",
+  "rooms": [
+   {
+    "place": "engine",
+    "isScene": false,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "note",
+      "game": "scale"
+     }
+    ]
+   },
+   {
+    "place": "dining",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "sleeper",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "vista",
+    "isScene": true,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "trace",
+      "game": "dial",
+      "digits": [
+       3,
+       8,
+       5
+      ],
+      "riddle": [
+       "압력계는 왼쪽에 1개, 오른쪽에 2개 있다. 합치면 몇 개일까?",
+       "톱니가 11개 중 3개가 망가졌다. 멀쩡한 것은 몇 개일까?",
+       "전망칸의 램프에는 5개 표시가 새겨져 있다."
+      ]
+     },
+     {
+      "i": 1,
+      "kind": "method",
+      "game": "note"
+     }
+    ]
+   },
+   {
+    "place": "cargo",
+    "isScene": false,
+    "locked": []
+   }
+  ]
+ },
+ {
+  "seed": 15,
+  "theme": "festival",
+  "scene": "bakery",
+  "method": "cloak",
+  "culprit": "ruby",
+  "rooms": [
+   {
+    "place": "bakery",
+    "isScene": true,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "trace",
+      "game": "dial",
+      "digits": [
+       6,
+       4,
+       4
+      ],
+      "riddle": [
+       "빵집의 램프에는 6개 표시가 새겨져 있다.",
+       "빵집의 시계 바늘은 4를 가리키고 있다.",
+       "빵집의 등불에는 4개 표시가 새겨져 있다."
+      ]
+     },
+     {
+      "i": 1,
+      "kind": "method",
+      "game": "trace"
+     }
+    ]
+   },
+   {
+    "place": "flower",
+    "isScene": false,
+    "locked": [
+     {
+      "i": 0,
+      "kind": "note",
+      "game": "sequence"
+     }
+    ]
+   },
+   {
+    "place": "clock",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "post",
+    "isScene": false,
+    "locked": []
+   },
+   {
+    "place": "tree",
+    "isScene": false,
+    "locked": []
+   }
+  ]
+ }
+]

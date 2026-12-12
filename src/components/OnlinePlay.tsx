@@ -128,6 +128,11 @@ export function OnlinePlay({ onHome }: Props) {
   const mutate = useCallback(
     async (fn: (draft: RoomData) => void) => {
       if (!room) return;
+      const previous = room;
+      // 내 화면에는 먼저 반영하고(낙관적), 서버 응답으로 확정한다.
+      const optimistic = JSON.parse(JSON.stringify(room)) as RoomData;
+      fn(optimistic);
+      setRoom(optimistic);
       busyRef.current = true;
       setBusy(true);
       try {
@@ -137,6 +142,7 @@ export function OnlinePlay({ onHome }: Props) {
         });
         setRoom(next);
       } catch (e) {
+        setRoom(previous);
         setError(e instanceof Error ? e.message : '방 상태를 저장하지 못했어요.');
       } finally {
         busyRef.current = false;

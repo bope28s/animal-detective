@@ -210,7 +210,12 @@ export function Play({
         <button type="button" className="btn btn-ghost" onClick={() => setNotebook(true)}>
           📓 수첩
         </button>
-        <button type="button" className="btn btn-primary" onClick={() => setAccuse(true)} disabled={penaltyLeft > 0}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => setAccuse(true)}
+          disabled={penaltyLeft > 0 || chancesLeft <= 0}
+        >
           정답 지목 <span className="chance">{chancesLeft}</span>
         </button>
       </div>

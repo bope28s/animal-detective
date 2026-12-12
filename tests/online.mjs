@@ -108,6 +108,21 @@ async function solveLocked(page) {
   return texts.join(' ');
 }
 
+
+async function firstGuess(page) {
+  await page.getByRole('button', { name: /정답 지목/ }).click();
+  await sleep(400);
+  await page.locator('.pick-card').first().click();
+  await page.locator('.place-pick .pick-card').first().click();
+  if (await page.locator('.method-pick .pick-card').count()) {
+    await page.locator('.method-pick .pick-card').first().click();
+  }
+  await page.getByRole('button', { name: '지목하기' }).click();
+  await sleep(300);
+  await page.getByRole('button', { name: '정말 지목합니다' }).click();
+  await sleep(1500);
+}
+
 /* ---------------------------------- 2인 ---------------------------------- */
 const A = await newPlayer('탐정A');
 const B = await newPlayer('탐정B');
@@ -161,19 +176,19 @@ for (let i = 0; i < 40; i += 1) {
 check('A 진행 상황이 B 화면에 동기화', syncMs > 0, { syncMs, realtime: syncMs < 2000 });
 await B.page.screenshot({ path: `${OUT}/42-play-online-b.png` });
 
-// B: 일부러 오답 지목 → 페널티 15초 확인
-await B.page.getByRole('button', { name: /정답 지목/ }).click();
-await sleep(400);
-await B.page.locator('.pick-card').first().click();
-await B.page.locator('.place-pick .pick-card').first().click();
-await B.page.locator('.method-pick .pick-card').first().click();
-await B.page.getByRole('button', { name: '지목하기' }).click();
-await sleep(250);
-await B.page.getByRole('button', { name: '정말 지목합니다' }).click();
-await sleep(1200);
+// B: 1차 오답 지목 → 페널티 15초 확인
+await firstGuess(B.page);
+const bWonEarly = await B.page.locator('.result-inner').count();
 const penalty = await B.page.locator('.penalty').count();
-check('1차 오답 시 15초 수사 정지 페널티', penalty > 0, { penalty });
+check('1차 오답 시 15초 수사 정지 페널티', bWonEarly === 0 && penalty > 0, { penalty, bWonEarly });
 await B.page.screenshot({ path: `${OUT}/43-penalty-b.png` });
+
+// 페널티 종료 후 2차 오답 → 탈락
+await sleep(16000);
+await firstGuess(B.page);
+const outScreen = await B.page.locator('.out-title').count();
+check('2차 오답 시 해당 판 탈락', outScreen > 0, { outScreen });
+await B.page.screenshot({ path: `${OUT}/43b-out-b.png` });
 
 // A: 사건 해결(현장 찾고 잠긴 단서 해결)
 let sceneIndex = -1;

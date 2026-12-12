@@ -479,6 +479,43 @@ export function OnlinePlay({ onHome }: Props) {
     );
   }
 
+  if (me && me.eliminated && !me.solvedAt) {
+    return (
+      <div className="lobby">
+        <header className="topbar">
+          <button type="button" className="icon-btn" aria-label="나가기" onClick={leave}>
+            ←
+          </button>
+          <div className="topbar-mid">
+            <span className="topbar-title">방 {room.code}</span>
+          </div>
+          <span className="icon-btn ghost" />
+        </header>
+        <main className="lobby-main">
+          <h1 className="out-title">😵 이번 판에서 탈락했어요</h1>
+          <p className="muted">2차 오답으로 지목 기회를 모두 잃었습니다. 다른 탐정들이 수사를 이어갑니다.</p>
+          <h2>수사 현황</h2>
+          <ul className="lobby-players">
+            {Object.values(room.players).map((p) => (
+              <li key={p.id} className={p.id === meId ? 'me' : ''}>
+                <span className="lobby-name">
+                  {p.name}
+                  {p.id === room.hostId ? <em>방장</em> : null}
+                </span>
+                <span className="lobby-diff">
+                  {p.solvedAt ? '정답' : p.eliminated ? '탈락' : `단서 ${(p.clues ?? []).length}개`}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="btn btn-ghost btn-big" onClick={backToLobby}>
+            로비로 돌아가기
+          </button>
+        </main>
+      </div>
+    );
+  }
+
   if (!mystery || !me || !myState) {
     return (
       <div className="lobby">

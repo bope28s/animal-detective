@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+raw
+.preview.log
+screens
+.env.local
+.DS_Store
+*.local

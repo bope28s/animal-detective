@@ -1,0 +1,222 @@
+{
+ "seed": 3,
+ "theme": "festival",
+ "mystery": {
+  "seed": 3,
+  "themeId": "festival",
+  "culprit": "mimi",
+  "scene": "post",
+  "method": "smoke",
+  "stolen": "비밀 레시피북",
+  "placement": {
+   "mimi": "post",
+   "ruby": "clock",
+   "bruno": "tree",
+   "ollie": "flower",
+   "leo": "bakery"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "bakery",
+    "absent": "ruby"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "tree",
+    "absent": "mimi"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "clock",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "flower",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "clock",
+    "absent": "ruby"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "bakery",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "leo",
+    "observation": "빵집은 조용하다. 사라진 비밀 레시피북의 흔적은 없다. 먼지가 앉은 바닥에 레오의 길쭉한 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "빵집은 조용하다. 창가로 햇살이 비스듬히 든다. 바닥에 길게 끌린 꼬리 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "long-tail",
+     "text": "바닥에 길게 끌린 꼬리 자국",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "sequence",
+      "lockedPlace": "clock",
+      "puzzle": {
+       "sequence": [
+        3,
+        1,
+        2,
+        2
+       ]
+      },
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 목도리나 망토에서 풀린 천 실밥이 보였다.\"",
+       "members": [
+        "leo",
+        "mimi"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "flower",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ollie",
+    "observation": "꽃집은 조용하다. 사라진 비밀 레시피북의 흔적은 없다. 먼지가 앉은 바닥에 올리의 세 갈래 깃털 자국이 선명하게 찍혀 있다. 방 구석구석을 살폈지만 🎣 자석 낚싯대, 🗝️ 만능 열쇠의 흔적은 어디에서도 찾지 못했다.",
+    "masterObservation": "꽃집은 조용하다. 창가로 햇살이 비스듬히 든다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다. 구석구석 살폈지만 창틀에도 선반에도 쇠 갈고리 조각이나 낚싯줄이 스친 자국은 없다. 문고리와 자물쇠 구멍 어디에도 열쇠로 긁힌 자국은 없다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "magnet",
+     "key"
+    ]
+   },
+   {
+    "placeId": "clock",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "시계탑은 조용하다. 사라진 비밀 레시피북의 흔적은 없다. 먼지가 앉은 바닥에 루비의 길고 좁은 두 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "시계탑은 조용하다. 창가로 햇살이 비스듬히 든다. 뾰족한 귀가 스친 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "ears",
+     "text": "뾰족한 귀가 스친 자국",
+     "members": [
+      "leo",
+      "ruby",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "post",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "mimi",
+    "observation": "우체국에 들어서자 공기가 싸늘하다. 진열대가 텅 비어 있고, 비밀 레시피북이 감쪽같이 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "우체국에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 비밀 레시피북이 보이지 않는다. 가볍고 잦은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "light",
+     "text": "가볍고 잦은 발소리",
+     "members": [
+      "ruby",
+      "mimi"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "cipher",
+      "suspect": "mimi",
+      "puzzle": {
+       "icons": [
+        "🔔",
+        "🕯️",
+        "🌙",
+        "🦴"
+       ],
+       "iconDigits": {
+        "🔔": 7,
+        "🕯️": 1,
+        "🌙": 3,
+        "🦴": 8
+       },
+       "codeIcons": [
+        "🦴",
+        "🕯️",
+        "🔔"
+       ],
+       "digits": [
+        8,
+        1,
+        7
+       ]
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 발가락이 네 개 찍힌 자국이 또렷하게 찍혀 있다.",
+       "members": [
+        "leo",
+        "mimi"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "scale",
+      "rewardMethod": "smoke",
+      "puzzle": {
+       "weight": 7
+      },
+      "master": {
+       "text": "상자 안에서 바닥에 반짝이는 실밥도, 망토가 쓸고 간 자국도 없다.",
+       "eliminates": [
+        "cloak"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "tree",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "bruno",
+    "observation": "나무집은 조용하다. 사라진 비밀 레시피북의 흔적은 없다. 먼지가 앉은 바닥에 브루노의 넓적한 다섯 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "나무집은 조용하다. 창가로 햇살이 비스듬히 든다. 무게가 실린 깊은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   }
+  ],
+  "bands": {
+   "bruno": "green",
+   "mimi": "green",
+   "ollie": "yellow",
+   "ruby": "yellow",
+   "leo": "blue"
+  }
+ }
+}

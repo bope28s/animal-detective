@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isMuted, setMuted } from '../audio/sound';
-import { SUSPECTS, THEMES } from '../data/content';
+import { BANDS, SUSPECTS, THEMES } from '../data/content';
 import { HOW } from '../data/help';
 import { roomClueKey, type CaseState } from '../game';
 import type { Accusation, Difficulty, MethodId, Mystery, SuspectId } from '../types';
@@ -110,7 +110,9 @@ export function Play({
           </h1>
           <p className="hero-sub">
             다섯 용의자 중 진범 1명만 거짓말을 하고 있어요.
-            {juniorMethod ? ' 수법은 이미 밝혀졌습니다.' : ' 수법은 잠긴 단서에서 찾아야 합니다.'}
+            {juniorMethod
+              ? ' 수법은 이미 밝혀졌습니다.'
+              : ' 수법은 각 방의 잠긴 단서에서, 특히 사건 현장에서 확인합니다.'}
           </p>
         </div>
       </div>
@@ -129,6 +131,17 @@ export function Play({
       ) : null}
 
       <main className="play-main">
+        {difficulty === 'master' ? (
+          <div className="master-guide">
+            <b>🕵️ 마스터 수사</b>
+            <p>
+              방에서 나오는 흔적은 <b>2~3명에게 동시에 해당</b>됩니다. 수첩의 용의자 속성표와 증언을
+              교차하세요. 사건 현장의 <b>🔒 잠긴 단서</b>는 범인을 이름으로 알려 주지 않고 결정적 조각만
+              줍니다.
+            </p>
+          </div>
+        ) : null}
+
         <div className="sec-head">
           <h2>장소 조사</h2>
           <span className="sec-hint">
@@ -143,13 +156,12 @@ export function Play({
               state.unlocked.includes(roomClueKey(p.id, i)),
             ).length;
             const lockedLeft = roomData.locked.length - openCount;
+            const sceneMark = difficulty === 'junior' && searched && roomData.isScene;
             return (
               <button
                 type="button"
                 key={p.id}
-                className={`place-card ${searched ? 'searched' : ''} ${
-                  searched && roomData.isScene ? 'scene' : ''
-                }`}
+                className={`place-card ${searched ? 'searched' : ''} ${sceneMark ? 'scene' : ''}`}
                 onClick={() => setRoom(p.id)}
               >
                 <span className="place-emoji">{p.emoji}</span>
@@ -159,9 +171,13 @@ export function Play({
                     ? '미조사'
                     : lockedLeft > 0
                       ? `잠긴 단서 ${lockedLeft}`
-                      : roomData.isScene
-                        ? '현장 확인'
-                        : '조사 완료'}
+                      : difficulty === 'master'
+                        ? roomData.isScene
+                          ? '현장 조사 완료'
+                          : '조사 완료'
+                        : roomData.isScene
+                          ? '현장 확인'
+                          : '조사 완료'}
                 </span>
               </button>
             );
@@ -184,10 +200,24 @@ export function Play({
                 onClick={() => openTalk(s.id)}
               >
                 <img src={s.img} alt={s.name} />
-                <span className="suspect-name">{s.name}</span>
+                <span className="suspect-name">
+                  {s.name}
+                  {difficulty === 'master' ? (
+                    <span
+                      className="band-dot"
+                      title={`겉옷 ${BANDS[mystery.bands[s.id]].name}`}
+                      style={{ background: BANDS[mystery.bands[s.id]].hex }}
+                    />
+                  ) : null}
+                </span>
                 <span className="suspect-role">
                   {s.species} · {s.role}
                 </span>
+                {difficulty === 'master' ? (
+                  <span className="suspect-attr">
+                    발가락 {s.toes}개 · {s.tail}
+                  </span>
+                ) : null}
                 <span className={`suspect-state ${done ? 'on' : ''}`}>
                   {done ? '증언 확보' : '심문하기'}
                 </span>

@@ -1,0 +1,221 @@
+{
+ "seed": 4,
+ "theme": "festival",
+ "mystery": {
+  "seed": 4,
+  "themeId": "festival",
+  "culprit": "ollie",
+  "scene": "tree",
+  "method": "cloak",
+  "stolen": "황금 도토리 왕관",
+  "placement": {
+   "ollie": "tree",
+   "mimi": "flower",
+   "ruby": "bakery",
+   "leo": "post",
+   "bruno": "clock"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "post",
+    "absent": "mimi"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "clock",
+    "absent": "mimi"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "bakery",
+    "absent": "mimi"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "bakery",
+    "absent": "ruby"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "flower",
+    "absent": "ollie"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "bakery",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "빵집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 루비의 길고 좁은 두 갈래 발자국이 선명하게 찍혀 있다. 방 구석구석을 살폈지만 💨 연기 구슬, 🗝️ 만능 열쇠의 흔적은 어디에서도 찾지 못했다.",
+    "masterObservation": "빵집은 조용하다. 창가로 햇살이 비스듬히 든다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다. 구석구석 살폈지만 구석구석 맡아 보아도 보랏빛 연기 가루나 탄 냄새는 없다. 문고리와 자물쇠 구멍 어디에도 열쇠로 긁힌 자국은 없다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "smoke",
+     "key"
+    ]
+   },
+   {
+    "placeId": "flower",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "mimi",
+    "observation": "꽃집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 미미의 동글동글 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "꽃집은 조용하다. 창가로 햇살이 비스듬히 든다. 발가락이 네 개 찍힌 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "toes4",
+     "text": "발가락이 네 개 찍힌 자국",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "clock",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "bruno",
+    "observation": "시계탑은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 브루노의 넓적한 다섯 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "시계탑은 조용하다. 창가로 햇살이 비스듬히 든다. 무게가 실린 깊은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "post",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "leo",
+    "observation": "우체국은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 레오의 길쭉한 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "우체국은 조용하다. 창가로 햇살이 비스듬히 든다. 목도리나 망토에서 풀린 천 실밥이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "cloth",
+     "text": "목도리나 망토에서 풀린 천 실밥",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "scale",
+      "lockedPlace": "bakery",
+      "puzzle": {
+       "weight": 8
+      },
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 무게가 실린 깊은 발소리가 보였다.\"",
+       "members": [
+        "bruno",
+        "ollie"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "tree",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "ollie",
+    "observation": "나무집에 들어서자 공기가 싸늘하다. 진열대가 텅 비어 있고, 황금 도토리 왕관이 감쪽같이 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "나무집에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 황금 도토리 왕관이 보이지 않는다. 빨강 겉옷에서 떨어진 실밥이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "band-red",
+     "text": "빨강 겉옷에서 떨어진 실밥",
+     "members": [
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "sequence",
+      "suspect": "ollie",
+      "puzzle": {
+       "sequence": [
+        2,
+        2,
+        2,
+        3
+       ]
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 빨강 겉옷에서 떨어진 실밥이 또렷하게 찍혀 있다.",
+       "members": [
+        "ruby",
+        "ollie"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "cipher",
+      "rewardMethod": "cloak",
+      "puzzle": {
+       "icons": [
+        "🎩",
+        "🍯",
+        "🔔",
+        "🌙"
+       ],
+       "iconDigits": {
+        "🎩": 8,
+        "🍯": 5,
+        "🔔": 6,
+        "🌙": 3
+       },
+       "codeIcons": [
+        "🍯",
+        "🎩",
+        "🔔"
+       ],
+       "digits": [
+        5,
+        8,
+        6
+       ]
+      },
+      "master": {
+       "text": "상자 안에서 창틀에도 선반에도 쇠 갈고리 조각이나 낚싯줄이 스친 자국은 없다.",
+       "eliminates": [
+        "magnet"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   }
+  ],
+  "bands": {
+   "ollie": "red",
+   "ruby": "red",
+   "mimi": "purple",
+   "bruno": "purple",
+   "leo": "yellow"
+  }
+ }
+}

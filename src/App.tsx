@@ -21,6 +21,7 @@ import {
   talkClueEntry,
   type CaseState,
 } from './game';
+import { clearSolo, loadRoomSession, loadSolo, saveSolo, type SoloSave } from './persist';
 import type { Accusation, Difficulty, SuspectId, ThemeId } from './types';
 
 type Screen = 'home' | 'solo' | 'online';
@@ -31,17 +32,35 @@ interface Over {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('home');
-  const [state, setState] = useState<CaseState | null>(null);
-  const [over, setOver] = useState<Over | null>(null);
-  const [penaltyUntil, setPenaltyUntil] = useState(0);
-  const [best, setBest] = useState<number | null>(null);
+  // 새로고침해도 하던 사건을 그대로 이어 간다. 온라인은 마지막 방으로 자동 재입장한다.
+  const [restored] = useState<SoloSave | null>(() => loadSolo());
+  const [restoredRoom] = useState(() => loadRoomSession());
+  const [screen, setScreen] = useState<Screen>(restored ? 'solo' : restoredRoom ? 'online' : 'home');
+  const [state, setState] = useState<CaseState | null>(restored?.state ?? null);
+  const [over, setOver] = useState<Over | null>(restored?.over ?? null);
+  const [penaltyUntil, setPenaltyUntil] = useState(restored?.penaltyUntil ?? 0);
+  const [best, setBest] = useState<number | null>(restored?.best ?? null);
 
   const chancesLeft = state ? Math.max(0, 2 - state.accusations) : 2;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [screen]);
+
+  // 진행 중인 1인 사건은 바뀔 때마다 자동 저장한다.
+  useEffect(() => {
+    if (screen !== 'solo' || !state) return;
+    saveSolo({ state, over, penaltyUntil, best });
+  }, [screen, state, over, penaltyUntil, best]);
+
+  const goHome = () => {
+    clearSolo();
+    setScreen('home');
+    setState(null);
+    setOver(null);
+    setPenaltyUntil(0);
+    setBest(null);
+  };
 
   const startSolo = (theme: ThemeId, difficulty: Difficulty) => {
     const seed = randomSeed();
@@ -104,11 +123,7 @@ export default function App() {
           onRestart={() => {
             startSolo(state.mystery.themeId, state.difficulty);
           }}
-          onHome={() => {
-            setScreen('home');
-            setState(null);
-            setOver(null);
-          }}
+          onHome={goHome}
         />
       );
     }
@@ -127,7 +142,7 @@ export default function App() {
           setState({
             ...state,
             searched: [...state.searched, placeId],
-            clues: addClue(state.clues, roomClueEntry(state.mystery, placeId)),
+            clues: addClue(state.clues, roomClueEntry(state.mystery, placeId, state.difficulty)),
           });
         }}
         onUnlock={(placeId, index) => {
@@ -136,7 +151,7 @@ export default function App() {
           setState({
             ...state,
             unlocked: [...state.unlocked, key],
-            clues: addClue(state.clues, lockedClueEntry(state.mystery, placeId, index)),
+            clues: addClue(state.clues, lockedClueEntry(state.mystery, placeId, index, state.difficulty)),
           });
         }}
         onInterview={(id: SuspectId) => {
@@ -155,10 +170,7 @@ export default function App() {
           )
         }
         onAccuse={onAccuse}
-        onExit={() => {
-          setScreen('home');
-          setState(null);
-        }}
+        onExit={goHome}
       />
     );
   }

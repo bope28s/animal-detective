@@ -1,0 +1,221 @@
+{
+ "seed": 5,
+ "theme": "festival",
+ "mystery": {
+  "seed": 5,
+  "themeId": "festival",
+  "culprit": "bruno",
+  "scene": "clock",
+  "method": "smoke",
+  "stolen": "황금 도토리 왕관",
+  "placement": {
+   "bruno": "clock",
+   "ollie": "flower",
+   "mimi": "tree",
+   "ruby": "bakery",
+   "leo": "post"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "post",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "flower",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "bakery",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "flower",
+    "absent": "leo"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "tree",
+    "absent": "ollie"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "bakery",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "빵집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 루비의 길고 좁은 두 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "빵집은 조용하다. 창가로 햇살이 비스듬히 든다. 가볍고 잦은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "light",
+     "text": "가볍고 잦은 발소리",
+     "members": [
+      "ruby",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "flower",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ollie",
+    "observation": "꽃집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 올리의 세 갈래 깃털 자국이 선명하게 찍혀 있다. 방 구석구석을 살폈지만 🧥 투명 망토, 🗝️ 만능 열쇠의 흔적은 어디에서도 찾지 못했다.",
+    "masterObservation": "꽃집은 조용하다. 창가로 햇살이 비스듬히 든다. 무게가 실린 깊은 발소리가 희미하게 남아 있다. 구석구석 살폈지만 바닥에 반짝이는 실밥도, 망토가 쓸고 간 자국도 없다. 문고리와 자물쇠 구멍 어디에도 열쇠로 긁힌 자국은 없다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "cloak",
+     "key"
+    ]
+   },
+   {
+    "placeId": "clock",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "bruno",
+    "observation": "시계탑에 들어서자 공기가 싸늘하다. 진열대가 텅 비어 있고, 황금 도토리 왕관이 감쪽같이 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "시계탑에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 황금 도토리 왕관이 보이지 않는다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "cipher",
+      "suspect": "bruno",
+      "puzzle": {
+       "icons": [
+        "🐾",
+        "🗝️",
+        "🍄",
+        "🎩"
+       ],
+       "iconDigits": {
+        "🐾": 4,
+        "🗝️": 8,
+        "🍄": 9,
+        "🎩": 1
+       },
+       "codeIcons": [
+        "🐾",
+        "🗝️",
+        "🎩"
+       ],
+       "digits": [
+        4,
+        8,
+        1
+       ]
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 보라 겉옷에서 떨어진 실밥이 또렷하게 찍혀 있다.",
+       "members": [
+        "bruno",
+        "ruby"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "sequence",
+      "rewardMethod": "smoke",
+      "puzzle": {
+       "sequence": [
+        2,
+        1,
+        3,
+        2
+       ]
+      },
+      "master": {
+       "text": "상자 안에서 창틀에도 선반에도 쇠 갈고리 조각이나 낚싯줄이 스친 자국은 없다.",
+       "eliminates": [
+        "magnet"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "post",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "leo",
+    "observation": "우체국은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 레오의 길쭉한 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "우체국은 조용하다. 창가로 햇살이 비스듬히 든다. 목도리나 망토에서 풀린 천 실밥이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "cloth",
+     "text": "목도리나 망토에서 풀린 천 실밥",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "note",
+      "lockedPlace": "flower",
+      "puzzle": {
+       "noteStyle": 1
+      },
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 앞치마 끈이나 주머니에서 떨어진 실이 보였다.\"",
+       "members": [
+        "bruno",
+        "ruby"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "tree",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "mimi",
+    "observation": "나무집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 미미의 동글동글 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "나무집은 조용하다. 창가로 햇살이 비스듬히 든다. 바닥에 길게 끌린 꼬리 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "long-tail",
+     "text": "바닥에 길게 끌린 꼬리 자국",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   }
+  ],
+  "bands": {
+   "bruno": "purple",
+   "ruby": "purple",
+   "mimi": "green",
+   "leo": "green",
+   "ollie": "blue"
+  }
+ }
+}

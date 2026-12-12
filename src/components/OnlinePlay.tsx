@@ -7,6 +7,8 @@ import {
   isCorrect,
   investigations,
   loadBest,
+  lockedClueEntry,
+  roomClueEntry,
   saveBest,
   starsFor,
   type CaseState,
@@ -26,6 +28,7 @@ import {
   type RoomPlayer,
 } from '../net/room';
 import { randomSeed } from '../engine/rng';
+import { clearRoomSession, loadRoomSession, saveRoomSession } from '../persist';
 import type { Accusation, Difficulty, ThemeId } from '../types';
 import { Play, type Opponent } from './Play';
 import { Result } from './Result';
@@ -50,8 +53,47 @@ export function OnlinePlay({ onHome }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [channel, setChannel] = useState<RealtimeChannel | null>(null);
+  const [restoring, setRestoring] = useState(() => Boolean(loadRoomSession()));
   const busyRef = useRef(false);
   const lastJsonRef = useRef('');
+
+  // 새로고침해도 마지막으로 들어가 있던 방에 자동으로 다시 입장한다.
+  useEffect(() => {
+    if (!restoring) return undefined;
+    const saved = loadRoomSession();
+    if (!saved) {
+      setRestoring(false);
+      return undefined;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const fresh = await fetchRoom(saved.code);
+        if (cancelled) return;
+        const player = fresh?.players[saved.meId];
+        if (fresh && player) {
+          savePlayerId(saved.meId);
+          setMeId(saved.meId);
+          setName(player.name);
+          setRoom(fresh);
+        } else {
+          clearRoomSession();
+        }
+      } catch {
+        /* 네트워크 오류면 세션을 남겨 두고 설정 화면으로 돌아간다 */
+      } finally {
+        if (!cancelled) setRestoring(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [restoring]);
+
+  // 방에 들어가 있는 동안 세션을 저장한다.
+  useEffect(() => {
+    if (room && meId) saveRoomSession({ code: room.code, meId });
+  }, [room?.code, meId]);
 
   // 실시간 이벤트가 늦거나 끊겨도 상태가 어긋나지 않도록 3.5초마다 한 번 확인한다.
   useEffect(() => {
@@ -245,6 +287,7 @@ export function OnlinePlay({ onHome }: Props) {
       }
       if (channel) void channel.unsubscribe();
     }
+    clearRoomSession();
     setRoom(null);
     onHome();
   };
@@ -269,6 +312,17 @@ export function OnlinePlay({ onHome }: Props) {
   };
 
   /* ------------------------------- 화면 ------------------------------- */
+
+  if (restoring) {
+    return (
+      <div className="lobby">
+        <main className="lobby-main">
+          <p className="restoring">🔄 이전 수사에 다시 연결하는 중…</p>
+          <p className="muted small center">방 코드와 내 진행도를 불러오고 있어요.</p>
+        </main>
+      </div>
+    );
+  }
 
   if (!room) {
     return (
@@ -543,22 +597,8 @@ export function OnlinePlay({ onHome }: Props) {
         if (me.searched.includes(placeId)) return;
         patchMe((p) => {
           p.searched = [...p.searched, placeId];
-          const roomClue = mystery.rooms.find((r) => r.placeId === placeId)!;
-          const place = THEMES[mystery.themeId].places.find((x) => x.id === placeId)!;
-          const entry: ClueEntry = roomClue.isScene
-            ? {
-                id: `room:${placeId}`,
-                icon: '❗',
-                kind: 'room',
-                text: `${place.name} — ${mystery.stolen}이(가) 사라졌다. 발자국이 흐릿하다.`,
-              }
-            : {
-                id: `room:${placeId}`,
-                icon: '🐾',
-                kind: 'room',
-                text: `${place.name} — 발자국 확인, 방은 이상 없음.`,
-              };
-          if (!p.clues.some((c) => c.id === entry.id)) p.clues = [...p.clues, entry];
+          const entry = roomClueEntry(mystery, placeId, myDifficulty);
+          if (!(p.clues ?? []).some((c) => c.id === entry.id)) p.clues = [...(p.clues ?? []), entry];
         });
       }}
       onUnlock={(placeId, index) =>
@@ -566,6 +606,8 @@ export function OnlinePlay({ onHome }: Props) {
           const key = `${placeId}#${index}`;
           if (p.unlocked.includes(key)) return;
           p.unlocked = [...p.unlocked, key];
+          const entry = lockedClueEntry(mystery, placeId, index, myDifficulty);
+          if (!(p.clues ?? []).some((c) => c.id === entry.id)) p.clues = [...(p.clues ?? []), entry];
         })
       }
       onInterview={(id) =>

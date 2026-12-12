@@ -1,4 +1,4 @@
-import type { Method, Place, Suspect, ThemeId } from '../types';
+import type { BandId, Method, Place, Suspect, ThemeId } from '../types';
 
 export const SUSPECTS: Suspect[] = [
   {
@@ -12,6 +12,8 @@ export const SUSPECTS: Suspect[] = [
     footNote: '발끝이 뾰족하고 보폭이 넓다',
     trait: '붉은 목도리',
     img: '/images/leo.webp',
+    toes: 4,
+    tail: '길고 복슬한 꼬리',
   },
   {
     id: 'bruno',
@@ -24,6 +26,8 @@ export const SUSPECTS: Suspect[] = [
     footNote: '발바닥 전체가 또렷하게 찍힌다',
     trait: '밀가루 묻은 앞치마',
     img: '/images/bruno.webp',
+    toes: 5,
+    tail: '짧고 뭉툭한 꼬리',
   },
   {
     id: 'ruby',
@@ -36,6 +40,8 @@ export const SUSPECTS: Suspect[] = [
     footNote: '두 줄로 나란히 찍히고 간격이 넓다',
     trait: '당근 주머니',
     img: '/images/ruby.webp',
+    toes: 2,
+    tail: '동글고 짧은 꼬리',
   },
   {
     id: 'ollie',
@@ -48,6 +54,8 @@ export const SUSPECTS: Suspect[] = [
     footNote: '발가락 사이에 깃털 결이 남는다',
     trait: '동그란 안경',
     img: '/images/ollie.webp',
+    toes: 3,
+    tail: '짧고 뭉툭한 꼬리',
   },
   {
     id: 'mimi',
@@ -60,8 +68,18 @@ export const SUSPECTS: Suspect[] = [
     footNote: '발가락이 동그랗고 젤리처럼 찍힌다',
     trait: '보라색 망토',
     img: '/images/mimi.webp',
+    toes: 4,
+    tail: '길고 가는 꼬리',
   },
 ];
+
+export const BANDS: Record<BandId, { name: string; hex: string }> = {
+  red: { name: '빨강', hex: '#d94a3d' },
+  blue: { name: '파랑', hex: '#3f6fd6' },
+  yellow: { name: '노랑', hex: '#d99a1f' },
+  green: { name: '초록', hex: '#3f9b63' },
+  purple: { name: '보라', hex: '#8a5bc4' },
+};
 
 export const METHODS: Method[] = [
   {
@@ -70,6 +88,7 @@ export const METHODS: Method[] = [
     emoji: '🎣',
     desc: '멀리서도 쇠로 된 물건을 끌어당길 수 있다',
     traceText: '쇠로 된 작은 갈고리 조각과 낚싯줄 자국',
+    elimText: '창틀에도 선반에도 쇠 갈고리 조각이나 낚싯줄이 스친 자국은 없다',
   },
   {
     id: 'cloak',
@@ -77,6 +96,7 @@ export const METHODS: Method[] = [
     emoji: '🧥',
     desc: '몸을 감추고 소리 없이 지나갈 수 있다',
     traceText: '바닥에 떨어진 반짝이는 망토 실밥',
+    elimText: '바닥에 반짝이는 실밥도, 망토가 쓸고 간 자국도 없다',
   },
   {
     id: 'key',
@@ -84,6 +104,7 @@ export const METHODS: Method[] = [
     emoji: '🗝️',
     desc: '어떤 자물쇠든 열 수 있는 열쇠 꾸러미',
     traceText: '자물쇠 구멍에 남은 금속 긁힌 자국',
+    elimText: '문고리와 자물쇠 구멍 어디에도 열쇠로 긁힌 자국은 없다',
   },
   {
     id: 'smoke',
@@ -91,6 +112,7 @@ export const METHODS: Method[] = [
     emoji: '💨',
     desc: '터뜨리면 짙은 연기로 시야를 가린다',
     traceText: '구석에 남은 보랏빛 연기 가루와 탄 냄새',
+    elimText: '구석구석 맡아 보아도 보랏빛 연기 가루나 탄 냄새는 없다',
   },
 ];
 

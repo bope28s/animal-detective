@@ -1,5 +1,5 @@
 import { THEMES } from '../data/content';
-import { placeOf, suspectOf } from '../engine/mystery';
+import { placeOf, suspectOf, hasBatchim } from '../engine/mystery';
 import type { Mystery, SuspectId } from '../types';
 import { Footprint } from './Footprint';
 import { Modal } from './Modal';
@@ -33,7 +33,7 @@ export function Interrogation({ mystery, suspectId, onClose }: Props) {
       <blockquote className="speech">
         <p>
           “사건이 일어난 그때, 나는 <b>{place.name}</b>에 있었어. 그런데 거기서{' '}
-          <b>{absent.name}</b>은(는) 보지 못했어.”
+          <b>{absent.name}</b>{hasBatchim(absent.name) ? '은' : '는'} 보지 못했어.”
         </p>
       </blockquote>
 

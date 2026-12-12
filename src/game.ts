@@ -1,11 +1,11 @@
 import type { Difficulty, Mystery, SuspectId, ThemeId } from './types';
-import { josa, methodOf, placeOf, suspectOf } from './engine/mystery';
+import { hasBatchim, josa, methodOf, placeOf, suspectOf } from './engine/mystery';
 
 export interface ClueEntry {
   id: string;
   icon: string;
   text: string;
-  kind: 'room' | 'trace' | 'dial' | 'note' | 'talk';
+  kind: 'room' | 'trace' | 'method' | 'note' | 'talk';
 }
 
 export interface CaseState {
@@ -41,15 +41,36 @@ export function addClue(clues: ClueEntry[], entry: ClueEntry): ClueEntry[] {
   return [...clues, entry];
 }
 
-export function roomClueEntry(mystery: Mystery, placeId: string): ClueEntry {
+export function roomClueEntry(
+  mystery: Mystery,
+  placeId: string,
+  difficulty: Difficulty = 'junior',
+): ClueEntry {
   const room = mystery.rooms.find((r) => r.placeId === placeId)!;
   const place = placeOf(mystery.themeId, placeId);
+  if (difficulty === 'master') {
+    const attr = room.masterAttribute?.text ?? '';
+    const elim = room.eliminatedMethods.length
+      ? ` · ${room.eliminatedMethods.map((id) => methodOf(id).elimText).join(' · ')}`
+      : '';
+    return {
+      id: `room:${placeId}`,
+      icon: room.isScene ? '❗' : '🔎',
+      kind: 'room',
+      text: `${place.name} — ${attr}${room.isScene ? ' (현장)' : ''}${elim}`,
+    };
+  }
+  const elim = room.eliminatedMethods.length
+    ? ` · 수법 소거: ${room.eliminatedMethods
+        .map((id) => methodOf(id).name)
+        .join(', ')} 흔적 없음`
+    : '';
   if (room.isScene) {
     return {
       id: `room:${placeId}`,
       icon: '❗',
       kind: 'room',
-      text: `${place.name} — ${josa(mystery.stolen, '이/가')} 사라졌다. 발자국이 흐릿하다.`,
+      text: `${place.name} — ${josa(mystery.stolen, '이/가')} 사라졌다. 발자국이 흐릿하다.${elim}`,
     };
   }
   const occ = suspectOf(room.occupant);
@@ -57,7 +78,7 @@ export function roomClueEntry(mystery: Mystery, placeId: string): ClueEntry {
     id: `room:${placeId}`,
     icon: '🐾',
     kind: 'room',
-    text: `${place.name} — ${occ.name + '의'} ${occ.foot} 확인. 이상 없음.`,
+    text: `${place.name} — ${occ.name + '의'} ${occ.foot} 확인. 이상 없음.${elim}`,
   };
 }
 
@@ -74,32 +95,48 @@ export function talkClueEntry(mystery: Mystery, suspectId: SuspectId): ClueEntry
   };
 }
 
-export function lockedClueEntry(mystery: Mystery, placeId: string, clueIndex: number): ClueEntry {
+export function lockedClueEntry(
+  mystery: Mystery,
+  placeId: string,
+  clueIndex: number,
+  difficulty: Difficulty = 'junior',
+): ClueEntry {
   const room = mystery.rooms.find((r) => r.placeId === placeId)!;
   const clue = room.locked[clueIndex];
   const place = placeOf(mystery.themeId, placeId);
-  if (clue.kind === 'trace') {
-    const s = suspectOf(clue.suspect);
+  const icon = clue.kind === 'trace' ? '🐾' : clue.kind === 'method' ? '🔓' : '📝';
+  if (difficulty === 'master' && clue.master) {
     return {
       id: `lock:${placeholder(placeId, clueIndex)}`,
-      icon: '🐾',
-      kind: 'trace',
-      text: `${place.name}의 흐릿한 발자국은 ${s.name + '의'} ${s.foot}와 일치!`,
+      icon,
+      kind: clue.kind,
+      text: `${place.name} — ${clue.master.text}`,
     };
   }
-  if (clue.kind === 'dial') {
+  if (clue.kind === 'trace' && clue.suspect) {
+    const s = suspectOf(clue.suspect);
+    const variant = clue.puzzle.variant;
+    const what = variant === 'fur' ? `${s.species}의 털` : variant === 'prop' ? s.trait : s.foot;
+    return {
+      id: `lock:${placeholder(placeId, clueIndex)}`,
+      icon,
+      kind: 'trace',
+      text: `${place.name}의 흐릿한 흔적은 "${what}"${hasBatchim(what) ? '과' : '와'} 일치! 용의자 흔적과 대조해 보세요.`,
+    };
+  }
+  if (clue.kind === 'method' && clue.rewardMethod) {
     const m = methodOf(clue.rewardMethod);
     return {
       id: `lock:${placeholder(placeId, clueIndex)}`,
-      icon: '🔓',
-      kind: 'dial',
-      text: `자물쇠 상자 안에서 ${m.emoji} ${m.name} 흔적 발견 — ${m.traceText}`,
+      icon,
+      kind: 'method',
+      text: `상자 안에서 ${m.traceText}${hasBatchim(m.traceText) ? '이' : '가'} 나왔다. 어떤 수법인지 수법 목록과 맞춰 보세요.`,
     };
   }
-  const locked = placeOf(mystery.themeId, clue.lockedPlace);
+  const locked = placeOf(mystery.themeId, clue.lockedPlace ?? placeId);
   return {
     id: `lock:${placeholder(placeId, clueIndex)}`,
-    icon: '📝',
+    icon,
     kind: 'note',
     text: `찢어진 메모 — "사건 시각, ${locked.name + '의'} 문은 밖에서 잠겨 있었다."`,
   };

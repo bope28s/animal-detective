@@ -36,6 +36,8 @@ body {
 
 body {
   min-height: 100dvh;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 img {
@@ -1828,4 +1830,108 @@ ol {
   .sheet {
     border-radius: 24px;
   }
+}
+
+
+/* ------------------------------ 밤 테마(야간열차) ------------------------------ */
+
+.play.theme-night {
+  background: radial-gradient(120% 70% at 50% 0%, #1c2b55 0%, #0e1733 55%, #080d1d 100%);
+  color: #f4ecda;
+}
+
+.theme-night .topbar {
+  background: rgba(9, 14, 30, 0.9);
+  border-bottom-color: rgba(240, 200, 106, 0.22);
+}
+
+.theme-night .icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f4ecda;
+  box-shadow: none;
+}
+
+.theme-night .chip {
+  background: rgba(240, 200, 106, 0.16);
+  color: #f0c86a;
+}
+
+.theme-night .chip-junior {
+  background: rgba(240, 200, 106, 0.18);
+  color: #f7d99b;
+}
+
+.theme-night .chip-master {
+  background: rgba(160, 150, 255, 0.2);
+  color: #d2c9ff;
+}
+
+.theme-night .sec-head h2 {
+  color: #f8f0dd;
+}
+
+.theme-night .sec-hint {
+  color: #c9ba92;
+}
+
+.theme-night .place-card,
+.theme-night .suspect-card {
+  background: #17203c;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+.theme-night .place-card.searched {
+  background: #1b2645;
+  border-color: rgba(240, 200, 106, 0.35);
+}
+
+.theme-night .place-card.scene {
+  background: #2b1c2b;
+  border-color: #e0705a;
+}
+
+.theme-night .place-state {
+  color: #b9aa85;
+}
+
+.theme-night .suspect-state {
+  background: rgba(240, 200, 106, 0.14);
+  color: #e8cf9a;
+}
+
+.theme-night .suspect-state.on {
+  background: rgba(120, 220, 160, 0.18);
+  color: #9be3b6;
+}
+
+.theme-night .how-details,
+.theme-night .how-details summary {
+  color: #cbbd97;
+}
+
+.theme-night .bottom-bar {
+  background: linear-gradient(180deg, rgba(9, 14, 30, 0.25), rgba(7, 11, 24, 0.96) 45%);
+}
+
+.theme-night .btn-ghost {
+  background: #1b2545;
+  color: #f4ecda;
+  box-shadow: inset 0 0 0 1.5px rgba(240, 200, 106, 0.3);
+}
+
+.theme-night .opp {
+  background: #17203c;
+  color: #cfc2a0;
+}
+
+.theme-night .hero {
+  border-radius: 0 0 24px 24px;
+}
+
+.culprit-line,
+.culprit-why,
+.result-sub,
+.hero-sub,
+.observation {
+  word-break: keep-all;
 }

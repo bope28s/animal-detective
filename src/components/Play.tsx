@@ -74,7 +74,7 @@ export function Play({
   };
 
   return (
-    <div className="play">
+    <div className={`play ${theme.mood === 'night' ? 'theme-night' : ''}`}>
       <header className="topbar">
         <button type="button" className="icon-btn" aria-label="나가기" onClick={onExit}>
           ←

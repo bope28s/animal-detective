@@ -1,5 +1,5 @@
 import { SUSPECTS, THEMES, METHODS, BANDS } from '../data/content';
-import { eliminatedMethodsOf, placeOf, suspectOf } from '../engine/mystery';
+import { placeOf, suspectOf } from '../engine/mystery';
 import { markKey, type CaseState } from '../game';
 import type { Mystery } from '../types';
 import { Modal } from './Modal';
@@ -17,9 +17,6 @@ export function Notebook({ state, mystery, onCycle, onClose }: Props) {
   const theme = THEMES[mystery.themeId];
   const interviewed = new Set(state.interviewed);
   const master = state.difficulty === 'master';
-  const eliminated = new Set(
-    master ? eliminatedMethodsOf(mystery, state.searched, state.unlocked) : [],
-  );
 
   return (
     <Modal
@@ -154,30 +151,25 @@ export function Notebook({ state, mystery, onCycle, onClose }: Props) {
         <section className="nb-section">
           <h3>수법 정리</h3>
           <p className="muted small">
-            방에서 찾은 소거 흔적과 잠긴 단서가 자동으로 ❌ 표시됩니다. 지워지지 않고 남는 하나가 진범의
-            수법이에요. 직접 칸을 눌러 ❌ → ⭕로 정리할 수도 있습니다.
+            단서 기록을 보고 직접 ❌/⭕로 정리하세요. 방에서 읽은 흔적 설명으로 지울 수 있는 수법은
+            ❌, 끝까지 남는 수법은 ⭕를 눌러 표시하면 됩니다.
           </p>
           <ul className="method-list">
             {METHODS.map((m) => {
-              const isEliminated = eliminated.has(m.id);
               const key = `method|${m.id}`;
-              const mark = isEliminated ? 1 : state.marks[key] ?? 0;
+              const mark = state.marks[key] ?? 0;
               return (
                 <li key={m.id}>
                   <button
                     type="button"
-                    className={`method-row mark-${mark} ${isEliminated ? 'locked' : ''}`}
-                    onClick={() => {
-                      if (!isEliminated) onCycle(key);
-                    }}
-                    disabled={isEliminated}
+                    className={`method-row mark-${mark}`}
+                    onClick={() => onCycle(key)}
                     aria-label={`${m.name} 수법 표시`}
                   >
                     <span className="method-row-emoji">{m.emoji}</span>
                     <span className="method-row-body">
                       <b>{m.name}</b>
                       <small>{m.desc}</small>
-                      {isEliminated ? <em className="method-tag no">소거 흔적으로 제외</em> : null}
                     </span>
                     <span className="method-mark">{MARK_LABEL[mark]}</span>
                   </button>

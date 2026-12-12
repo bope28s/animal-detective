@@ -1,0 +1,226 @@
+{
+ "seed": 8,
+ "theme": "train",
+ "mystery": {
+  "seed": 8,
+  "themeId": "train",
+  "culprit": "ollie",
+  "scene": "vista",
+  "method": "key",
+  "stolen": "별빛 다이아",
+  "placement": {
+   "ollie": "vista",
+   "ruby": "cargo",
+   "leo": "dining",
+   "bruno": "sleeper",
+   "mimi": "engine"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "dining",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "sleeper",
+    "absent": "ruby"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "cargo",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "sleeper",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "engine",
+    "absent": "bruno"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "engine",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "mimi",
+    "observation": "기관실은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 미미의 동글동글 네 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "기관실은 조용하다. 등잔불이 낮게 흔들린다. 발가락이 네 개 찍힌 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "toes4",
+     "text": "발가락이 네 개 찍힌 자국",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "dining",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "leo",
+    "observation": "식당칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 레오의 길쭉한 네 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "식당칸은 조용하다. 등잔불이 낮게 흔들린다. 목도리나 망토에서 풀린 천 실밥이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "cloth",
+     "text": "목도리나 망토에서 풀린 천 실밥",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "sleeper",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "bruno",
+    "observation": "침대칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 브루노의 넓적한 다섯 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "침대칸은 조용하다. 등잔불이 낮게 흔들린다. 무게가 실린 깊은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "cloak",
+     "magnet"
+    ]
+   },
+   {
+    "placeId": "vista",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "ollie",
+    "observation": "전망칸에 들어서자 촛불이 흔들린다. 유리 진열장이 열려 있고, 별빛 다이아가 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "전망칸에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 별빛 다이아가 보이지 않는다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "cipher",
+      "suspect": "ollie",
+      "puzzle": {
+       "icons": [
+        "🐾",
+        "🦴",
+        "🌙",
+        "🔔"
+       ],
+       "iconDigits": {
+        "🐾": 2,
+        "🦴": 6,
+        "🌙": 8,
+        "🔔": 3
+       },
+       "codeIcons": [
+        "🌙",
+        "🦴",
+        "🐾"
+       ],
+       "digits": [
+        8,
+        6,
+        2
+       ]
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 보라 겉옷에서 떨어진 실밥이 또렷하게 찍혀 있다.",
+       "members": [
+        "ollie",
+        "mimi"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "scale",
+      "rewardMethod": "key",
+      "puzzle": {
+       "weight": 7
+      },
+      "master": {
+       "text": "상자 안에서 구석구석 맡아 보아도 보랏빛 연기 가루나 탄 냄새는 없다.",
+       "eliminates": [
+        "smoke"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "cargo",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "화물칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 루비의 길고 좁은 두 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "화물칸은 조용하다. 등잔불이 낮게 흔들린다. 앞치마 끈이나 주머니에서 떨어진 실이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "apron",
+     "text": "앞치마 끈이나 주머니에서 떨어진 실",
+     "members": [
+      "bruno",
+      "ruby"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "dial",
+      "lockedPlace": "sleeper",
+      "puzzle": {
+       "digits": [
+        2,
+        8,
+        9
+       ]
+      },
+      "riddle": [
+       "화물칸의 밸브에는 2개 표시가 새겨져 있다.",
+       "화물칸의 나사에는 8개 표시가 새겨져 있다.",
+       "압력계가 12개 중 3개가 망가졌다. 멀쩡한 것은 몇 개일까?"
+      ],
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 짧고 뭉툭한 꼬리가 스친 자리가 보였다.\"",
+       "members": [
+        "bruno",
+        "ruby",
+        "ollie"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   }
+  ],
+  "bands": {
+   "leo": "yellow",
+   "bruno": "yellow",
+   "mimi": "purple",
+   "ollie": "purple",
+   "ruby": "red"
+  }
+ }
+}

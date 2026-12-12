@@ -1,0 +1,202 @@
+{
+ "seed": 8,
+ "theme": "festival",
+ "mystery": {
+  "seed": 8,
+  "themeId": "festival",
+  "culprit": "ollie",
+  "scene": "post",
+  "method": "magnet",
+  "stolen": "황금 도토리 왕관",
+  "placement": {
+   "ollie": "post",
+   "ruby": "tree",
+   "leo": "bakery",
+   "mimi": "clock",
+   "bruno": "flower"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "bakery",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "flower",
+    "absent": "ruby"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "tree",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "flower",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "clock",
+    "absent": "leo"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "bakery",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "leo",
+    "observation": "빵집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 레오의 길쭉한 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "빵집은 조용하다. 창가로 햇살이 비스듬히 든다. 파랑 겉옷에서 떨어진 실밥이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "band-blue",
+     "text": "파랑 겉옷에서 떨어진 실밥",
+     "members": [
+      "leo",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "flower",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "bruno",
+    "observation": "꽃집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 브루노의 넓적한 다섯 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "꽃집은 조용하다. 창가로 햇살이 비스듬히 든다. 무게가 실린 깊은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "clock",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "mimi",
+    "observation": "시계탑은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 미미의 동글동글 네 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "시계탑은 조용하다. 창가로 햇살이 비스듬히 든다. 뾰족한 귀가 스친 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "ears",
+     "text": "뾰족한 귀가 스친 자국",
+     "members": [
+      "leo",
+      "ruby",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "smoke",
+     "key"
+    ]
+   },
+   {
+    "placeId": "post",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "ollie",
+    "observation": "우체국에 들어서자 공기가 싸늘하다. 진열대가 텅 비어 있고, 황금 도토리 왕관이 감쪽같이 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "우체국에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 황금 도토리 왕관이 보이지 않는다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "trace",
+      "suspect": "ollie",
+      "puzzle": {
+       "variant": "prop"
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 파랑 겉옷에서 떨어진 실밥이 또렷하게 찍혀 있다.",
+       "members": [
+        "leo",
+        "ollie"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "sequence",
+      "rewardMethod": "magnet",
+      "puzzle": {
+       "sequence": [
+        0,
+        1,
+        3,
+        0
+       ]
+      },
+      "master": {
+       "text": "상자 안에서 바닥에 반짝이는 실밥도, 망토가 쓸고 간 자국도 없다.",
+       "eliminates": [
+        "cloak"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "tree",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "나무집은 조용하다. 사라진 황금 도토리 왕관의 흔적은 없다. 먼지가 앉은 바닥에 루비의 길고 좁은 두 갈래 발자국이 선명하게 찍혀 있다.",
+    "masterObservation": "나무집은 조용하다. 창가로 햇살이 비스듬히 든다. 앞치마 끈이나 주머니에서 떨어진 실이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "apron",
+     "text": "앞치마 끈이나 주머니에서 떨어진 실",
+     "members": [
+      "bruno",
+      "ruby"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "note",
+      "lockedPlace": "flower",
+      "puzzle": {
+       "noteStyle": 0
+      },
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 짧고 뭉툭한 꼬리가 스친 자리가 보였다.\"",
+       "members": [
+        "bruno",
+        "ruby",
+        "ollie"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   }
+  ],
+  "bands": {
+   "leo": "blue",
+   "ollie": "blue",
+   "ruby": "yellow",
+   "bruno": "yellow",
+   "mimi": "red"
+  }
+ }
+}

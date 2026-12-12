@@ -1,0 +1,222 @@
+{
+ "seed": 10,
+ "theme": "train",
+ "mystery": {
+  "seed": 10,
+  "themeId": "train",
+  "culprit": "leo",
+  "scene": "vista",
+  "method": "magnet",
+  "stolen": "별빛 다이아",
+  "placement": {
+   "leo": "vista",
+   "ollie": "engine",
+   "mimi": "cargo",
+   "ruby": "dining",
+   "bruno": "sleeper"
+  },
+  "testimonies": [
+   {
+    "suspectId": "leo",
+    "place": "cargo",
+    "absent": "mimi"
+   },
+   {
+    "suspectId": "bruno",
+    "place": "sleeper",
+    "absent": "ollie"
+   },
+   {
+    "suspectId": "ruby",
+    "place": "dining",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "ollie",
+    "place": "engine",
+    "absent": "bruno"
+   },
+   {
+    "suspectId": "mimi",
+    "place": "cargo",
+    "absent": "bruno"
+   }
+  ],
+  "rooms": [
+   {
+    "placeId": "engine",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ollie",
+    "observation": "기관실은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 올리의 세 갈래 깃털 자국이 또렷하게 남아 있다.",
+    "masterObservation": "기관실은 조용하다. 등잔불이 낮게 흔들린다. 짧고 뭉툭한 꼬리가 스친 자리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "short-tail",
+     "text": "짧고 뭉툭한 꼬리가 스친 자리",
+     "members": [
+      "bruno",
+      "ruby",
+      "ollie"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "note",
+      "game": "cipher",
+      "lockedPlace": "cargo",
+      "puzzle": {
+       "icons": [
+        "🍯",
+        "🗝️",
+        "🦴",
+        "🎩"
+       ],
+       "iconDigits": {
+        "🍯": 8,
+        "🗝️": 3,
+        "🦴": 6,
+        "🎩": 7
+       },
+       "codeIcons": [
+        "🦴",
+        "🗝️",
+        "🍯"
+       ],
+       "digits": [
+        6,
+        3,
+        8
+       ]
+      },
+      "master": {
+       "text": "메모 한 장 — \"사건 무렵 노랑 겉옷에서 떨어진 실밥이 보였다.\"",
+       "members": [
+        "leo",
+        "bruno"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "dining",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "ruby",
+    "observation": "식당칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 루비의 길고 좁은 두 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "식당칸은 조용하다. 등잔불이 낮게 흔들린다. 앞치마 끈이나 주머니에서 떨어진 실이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "apron",
+     "text": "앞치마 끈이나 주머니에서 떨어진 실",
+     "members": [
+      "bruno",
+      "ruby"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "sleeper",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "bruno",
+    "observation": "침대칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 브루노의 넓적한 다섯 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "침대칸은 조용하다. 등잔불이 낮게 흔들린다. 무게가 실린 깊은 발소리가 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "heavy",
+     "text": "무게가 실린 깊은 발소리",
+     "members": [
+      "bruno",
+      "ollie"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "vista",
+    "isScene": true,
+    "occupantKnown": false,
+    "occupant": "leo",
+    "observation": "전망칸에 들어서자 촛불이 흔들린다. 유리 진열장이 열려 있고, 별빛 다이아가 사라졌다! 바닥의 발자국은 흐릿하게 번져 있어 누구인지 알아볼 수 없다.",
+    "masterObservation": "전망칸에 들어서자 공기가 싸늘하다. 진열대가 비어 있고 별빛 다이아가 보이지 않는다. 바닥에 길게 끌린 꼬리 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "long-tail",
+     "text": "바닥에 길게 끌린 꼬리 자국",
+     "members": [
+      "leo",
+      "mimi"
+     ]
+    },
+    "locked": [
+     {
+      "kind": "trace",
+      "game": "scale",
+      "suspect": "leo",
+      "puzzle": {
+       "weight": 9
+      },
+      "master": {
+       "text": "단서 봉투 속 사진 — 발가락이 네 개 찍힌 자국이 또렷하게 찍혀 있다.",
+       "members": [
+        "leo",
+        "mimi"
+       ]
+      }
+     },
+     {
+      "kind": "method",
+      "game": "sequence",
+      "rewardMethod": "magnet",
+      "puzzle": {
+       "sequence": [
+        3,
+        0,
+        3,
+        0
+       ]
+      },
+      "master": {
+       "text": "상자 안에서 문고리와 자물쇠 구멍 어디에도 열쇠로 긁힌 자국은 없다.",
+       "eliminates": [
+        "key"
+       ]
+      }
+     }
+    ],
+    "eliminatedMethods": []
+   },
+   {
+    "placeId": "cargo",
+    "isScene": false,
+    "occupantKnown": true,
+    "occupant": "mimi",
+    "observation": "화물칸은 조용하다. 사라진 별빛 다이아의 흔적은 없다. 희미한 등잔불 아래 미미의 동글동글 네 갈래 발자국이 또렷하게 남아 있다.",
+    "masterObservation": "화물칸은 조용하다. 등잔불이 낮게 흔들린다. 뾰족한 귀가 스친 자국이 희미하게 남아 있다.",
+    "masterAttribute": {
+     "key": "ears",
+     "text": "뾰족한 귀가 스친 자국",
+     "members": [
+      "leo",
+      "ruby",
+      "mimi"
+     ]
+    },
+    "locked": [],
+    "eliminatedMethods": [
+     "cloak",
+     "smoke"
+    ]
+   }
+  ],
+  "bands": {
+   "ollie": "purple",
+   "ruby": "purple",
+   "bruno": "yellow",
+   "leo": "yellow",
+   "mimi": "green"
+  }
+ }
+}

@@ -309,7 +309,23 @@ async function runNightCase(theme, seed, viewport, tag, opts = {}) {
   await page.screenshot({ path: `${OUT}/${tag}-06-notebook.png` });
   await audit(page, `${tag} 수첩`);
   check(`${tag} 수첩 수법 섹션`, (await page.locator('.method-list .method-row').count()) === 4);
-  check(`${tag} 소거 수법 자동 ❌`, (await page.locator('.method-row.mark-1').count()) >= 1);
+  check(`${tag} 소거 수법 자동 ❌ 없음`, (await page.locator('.method-row.mark-1').count()) === 0);
+  check(
+    `${tag} 수법 직접 정리 안내`,
+    (await page.locator('.nb-section', { hasText: '수법 정리' }).innerText()).includes('직접 ❌/⭕로 정리'),
+  );
+  {
+    const first = page.locator('.method-list .method-row').first();
+    await first.click();
+    await sleep(180);
+    check(`${tag} 수법 칸 직접 ❌`, (await first.locator('.method-mark').innerText()) === '❌');
+    await first.click();
+    await sleep(180);
+    check(`${tag} 수법 칸 직접 ⭕`, (await first.locator('.method-mark').innerText()) === '⭕');
+    await first.click();
+    await sleep(180);
+    check(`${tag} 수법 칸 빈칸 복귀`, (await first.locator('.method-mark').innerText()) === '-');
+  }
   check(`${tag} 용의자 속성표 5명`, (await page.locator('.attr-table tbody tr').count()) === 5);
   check(`${tag} 원본 발자국 자동 노출 없음`, (await page.locator('.nb-print').count()) === 0);
   await page.locator('.sheet-body').evaluate((el) => {
@@ -359,8 +375,8 @@ async function runNightCase(theme, seed, viewport, tag, opts = {}) {
 
 /* ---------------------------------- 밤 테마 3사건 ---------------------------------- */
 const run1 = await runNightCase('train', 3, { width: 390, height: 844 }, 'train-cipher');
-const run2 = await runNightCase('train', 4, { width: 390, height: 844 }, 'train-sequence');
-const run3 = await runNightCase('train', 6, { width: 1280, height: 800 }, 'train-scale-desktop');
+const run2 = await runNightCase('train', 10, { width: 390, height: 844 }, 'train-sequence');
+const run3 = await runNightCase('train', 8, { width: 1280, height: 800 }, 'train-scale-desktop');
 check(
   '신규 미니게임 3종 실제 등장',
   [run1.clue.game, run2.clue.game, run3.clue.game].join(',') === 'cipher,sequence,scale',

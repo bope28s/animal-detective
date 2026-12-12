@@ -43,8 +43,8 @@ export function Result({
     <div className={`result ${won ? 'result-win' : 'result-lose'}`}>
       <div className="result-bg" style={{ backgroundImage: `url(${theme.bg})` }} />
       <div className="result-inner">
-        <p className="result-kicker">{won ? '사건 해결!' : '사건 미궁 속으로…'}</p>
-        <h1>{won ? '진범을 잡았다!' : '범인을 놓쳤다'}</h1>
+        <p className="result-kicker">{won ? '사건 해결!' : online ? '사건 종료' : '사건 미궁 속으로…'}</p>
+        <h1>{won ? '진범을 잡았다!' : online ? '다른 탐정이 먼저 맞혔어요' : '범인을 놓쳤다'}</h1>
 
         {online ? (
           <p className="result-sub">

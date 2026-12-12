@@ -42,6 +42,7 @@ async function closeSheet(page) {
 
 async function searchPlace(page, index) {
   await page.locator('.place-card').nth(index).click();
+  await page.locator('.sheet-body').first().waitFor({ timeout: 8000 }).catch(() => {});
   await sleep(300);
   const btn = page.getByRole('button', { name: /조사하기/ });
   if (await btn.count()) {
@@ -178,7 +179,13 @@ await B.page.screenshot({ path: `${OUT}/43-penalty-b.png` });
 let sceneIndex = -1;
 for (let i = 0; i < 5; i += 1) {
   const info = await searchPlace(A.page, i);
+  console.log('  search', i, JSON.stringify(info));
   if (info.isScene) sceneIndex = i;
+}
+if (sceneIndex < 0) {
+  await A.page.screenshot({ path: `${OUT}/debug-a-no-scene.png` });
+  console.log('  place cards:', (await A.page.locator('.place-card').allInnerTexts()).join(' / '));
+  console.log('  sheet:', (await A.page.locator('.sheet-body').innerText().catch(() => 'none')).replace(/\n/g, ' | ').slice(0, 200));
 }
 check('A가 사건 장소 확인', sceneIndex >= 0, { sceneIndex });
 await A.page.locator('.place-card').nth(sceneIndex).click();

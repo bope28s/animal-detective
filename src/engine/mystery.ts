@@ -340,12 +340,18 @@ function buildRooms(
     const eliminatedMethods = place.id === elimPlace ? roomEliminated : [];
 
     if (isScene) {
-      const { puzzle } = buildPuzzle(games[0], rng, place.name, t.mood);
+      const { puzzle: tracePuzzle, riddle: traceRiddle } = buildPuzzle(
+        games[0],
+        rng,
+        place.name,
+        t.mood,
+      );
       locked.push({
         kind: 'trace',
         game: games[0],
         suspect: culprit,
-        puzzle,
+        puzzle: tracePuzzle,
+        riddle: traceRiddle,
         master: {
           text: `단서 봉투 속 사진 — ${josa(tracePredicate.text, '이/가')} 또렷하게 찍혀 있다.`,
           members: tracePredicate.members,
@@ -365,12 +371,18 @@ function buildRooms(
       });
     }
     if (place.id === notePlace) {
-      const { puzzle } = buildPuzzle(games[2], rng, place.name, t.mood);
+      const { puzzle: notePuzzle, riddle: noteRiddle } = buildPuzzle(
+        games[2],
+        rng,
+        place.name,
+        t.mood,
+      );
       locked.push({
         kind: 'note',
         game: games[2],
         lockedPlace: claimedPlace,
-        puzzle,
+        puzzle: notePuzzle,
+        riddle: noteRiddle,
         master: {
           text: `메모 한 장 — "사건 무렵 ${josa(notePredicate.text, '이/가')} 보였다."`,
           members: notePredicate.members,

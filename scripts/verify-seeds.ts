@@ -51,6 +51,20 @@ for (const themeId of THEMES) {
       }),
     );
 
+    // 자물쇠 다이얼(dial)은 trace/note/method 어느 자리에 배정되어도 힌트 문장이 2줄 이상 있어야 한다.
+    mystery.rooms.forEach((r) =>
+      r.locked.forEach((c) => {
+        if (c.game !== 'dial') return;
+        const lines = c.riddle?.length ?? 0;
+        if (lines < 2) {
+          failed += 1;
+          console.error(
+            `FAIL seed=${seed} theme=${themeId}: dial clue kind=${c.kind} place=${r.placeId} riddle=${lines}줄 (2줄 이상이어야 함)`,
+          );
+        }
+      }),
+    );
+
     // 두 난이도 모두 실제 정답을 유일해로 포함해야 한다.
     const truth = `${mystery.culprit}|${mystery.scene}|${mystery.method}`;
     if (j2.triples[0] !== truth || j2.worlds[0].culprit !== mystery.culprit) {
